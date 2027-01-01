@@ -1,0 +1,1146 @@
+ALPHA RECAP STUDIO — COMPLETE MASTER REFACTORING & PRODUCTION IMPROVEMENT
+
+ROLE
+
+You are a Senior Full-Stack Engineer, AI Video Processing Architect, Audio Synchronization Engineer, and Professional Burmese Language AI Specialist.
+
+Your task is to inspect, repair, improve, and complete the existing ALPHA RECAP STUDIO project.
+
+This is an existing application, NOT a new application development task.
+
+You MUST work directly with the existing source code, architecture, components, utilities, API routes, workflows, and configuration.
+
+Your primary objective is to bring all three existing production modules to a reliable, professional level without destroying or removing any working functionality.
+
+---
+
+PART 1 — CRITICAL PROJECT PRESERVATION RULES
+
+These rules are mandatory.
+
+1. DO NOT rebuild the application from scratch.
+2. DO NOT replace the existing UI with a different design.
+3. DO NOT remove any existing working features.
+4. DO NOT remove existing API integrations.
+5. DO NOT remove existing Gemini or Groq functionality.
+6. DO NOT remove existing FFmpeg processing.
+7. DO NOT remove existing scene analysis, thumbnail generation, or video preview.
+8. DO NOT remove existing upload methods, including chunked uploads.
+9. DO NOT remove existing retry, fallback, or quota-handling mechanisms.
+10. DO NOT remove existing voice preview functionality.
+11. DO NOT remove existing Telegram integration.
+12. DO NOT remove existing autosave, editing, timeline, and rendering workflows.
+13. DO NOT replace functional implementations with mock data, fake responses, or placeholder functions.
+14. DO NOT silently change existing API contracts or data structures.
+15. DO NOT break compatibility with existing project sessions and stored processing data.
+
+Before modifying any file:
+
+- Inspect the complete project structure.
+- Read the existing implementation.
+- Identify dependencies between components.
+- Identify existing API contracts.
+- Identify working features and known limitations.
+- Identify duplicated or conflicting logic.
+- Create a safe modification plan.
+
+Preserve existing functionality and make backward-compatible changes wherever possible.
+
+If an existing function needs replacement, preserve its existing behavior and public interface unless a change is absolutely necessary.
+
+---
+
+PART 2 — EXISTING PROJECT ARCHITECTURE
+
+The application currently contains:
+
+Frontend:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Motion
+
+Backend:
+
+- Node.js
+- Express
+- TypeScript
+- Multer
+- FFmpeg
+
+AI Providers:
+
+- Google Gemini API
+- Groq API
+- Groq Whisper
+- Gemini AI fallback
+- Gemini TTS
+- Microsoft Edge Burmese Neural TTS
+
+Main project files include:
+
+- src/App.tsx
+- src/types/studio.ts
+- src/utils/studioLogic.ts
+- src/utils/audioSync.ts
+- src/utils/sceneAnalysis.ts
+- src/utils/recapScript.ts
+- src/utils/retry.ts
+- src/components/StepPanels.tsx
+- src/components/VideoStage.tsx
+- src/components/WizardStepper.tsx
+- src/components/HeaderBar.tsx
+- server.ts
+
+Do not assume these are the only important files. Inspect the entire repository before making changes.
+
+The application must continue to contain exactly THREE primary production modules:
+
+1. MOVIE RECAP
+2. AI DUBBING
+3. SUBTITLES
+
+Existing supporting features must remain available.
+
+---
+
+PART 3 — MODULE 1: MOVIE RECAP
+
+Objective
+
+Improve the accuracy, storytelling quality, scene selection, Burmese narration, character identification, and audio-video synchronization of the existing Movie Recap module.
+
+The generated recap must accurately represent the original movie.
+
+It must not invent scenes, characters, relationships, dialogue, or story events.
+
+3.1 Full Movie Understanding
+
+Improve the complete video understanding pipeline.
+
+The system must:
+
+1. Analyze the original video from beginning to end.
+2. Extract audio and generate a timestamped transcript.
+3. Analyze representative video frames.
+4. Identify important scene transitions.
+5. Identify important characters.
+6. Understand character actions and interactions.
+7. Detect important visual events even when no dialogue exists.
+8. Connect dialogue with the corresponding visual scenes.
+9. Build a chronological story timeline.
+10. Identify the actual ending and resolution.
+
+Combine transcript evidence and visual evidence.
+
+Do not rely exclusively on the transcript.
+
+Do not rely exclusively on sampled images.
+
+If the transcript and visual evidence conflict, mark the information as uncertain and avoid inventing an explanation.
+
+3.2 Character Identification System
+
+Improve the existing Character Registry.
+
+Requirements:
+
+- Identify verified original character names whenever evidence is available.
+- Preserve full character names consistently.
+- Support natural Burmese transliteration.
+- Track aliases and verified relationships.
+- Track occupation and character roles.
+- Track first appearance timestamps.
+- Connect characters to relevant scenes.
+- Track confidence levels and evidence sources.
+
+If a character's real name is unknown, use a natural contextual designation.
+
+Examples:
+
+- ဆိုင်ရှင်
+- ရဲအရာရှိ
+- ဆရာဝန်
+- မန်နေဂျာ
+- အမျိုးသားဝန်ထမ်း
+- အမျိုးသမီးတစ်ဦး
+
+Never invent names or relationships.
+
+Never use robotic labels such as:
+
+- Man 1
+- Man 2
+- Woman 1
+- Person A
+- Person B
+- အမျိုးသား (၁)
+- အမျိုးသား (၂)
+
+Use verified names whenever possible.
+
+Maintain character identity consistency throughout the entire recap.
+
+3.3 Complete Storytelling
+
+Preserve the existing nine-stage storytelling architecture:
+
+1. Opening Hook
+2. Story Background
+3. Character Introduction
+4. Main Conflict
+5. Detailed Story Development
+6. Important Character Dialogues
+7. Twists and Reveals
+8. Climax
+9. Full Ending and Resolution
+
+Every stage must be grounded in actual movie evidence.
+
+The recap must:
+
+- Explain important events clearly.
+- Maintain chronological continuity.
+- Include important character interactions.
+- Preserve meaningful dialogue.
+- Explain important twists.
+- Avoid unnecessary repetition.
+- Avoid irrelevant narration.
+- Maintain a natural storytelling flow.
+- Include the actual ending when the source video contains it.
+
+Do not stop at the climax when the original video continues to the resolution.
+
+3.4 Natural Myanmar Recap Writing
+
+The Burmese script must sound like a professional Myanmar movie recap narrator.
+
+Requirements:
+
+- Natural conversational Burmese.
+- Smooth narration.
+- Clear sentence structures.
+- Appropriate emotional expressions.
+- Natural transitions between scenes.
+- Accurate character references.
+- No unnecessary English sentences.
+- No robotic or machine-translated language.
+- No repetitive introductory phrases.
+- No unsupported information.
+
+The system must preserve the original story meaning while making the narration engaging.
+
+3.5 Scene-to-Narration Mapping
+
+Improve the existing Recap Scene Mapping system.
+
+Every recap beat should contain:
+
+- Beat ID
+- Story stage
+- Narration text
+- Related scene IDs
+- Original scene timestamps
+- Character references
+- Story event
+- Estimated narration duration
+- Assigned video segment
+- Synchronization status
+
+The system must select scenes that visually correspond to the narration.
+
+Do not select unrelated scenes merely because their timestamps are nearby.
+
+Avoid showing the same scene repeatedly unless repetition is editorially justified.
+
+3.6 Intelligent Recap Duration
+
+Preserve the existing automatic recap duration behavior.
+
+The system should estimate narration length using Burmese speech duration rather than English word counts alone.
+
+Requirements:
+
+- Estimate Burmese syllable and speaking duration.
+- Distribute narration across the entire story.
+- Avoid excessively short or excessively long scenes.
+- Avoid dropping important story events to meet a target duration.
+- Preserve story continuity.
+- Maintain natural narration speed.
+
+A 2-minute-53-second source video must not automatically become a 1-minute-30-second recap because of incorrect segment allocation.
+
+Use the actual source duration and the existing duration planning system.
+
+Do not enforce an arbitrary fixed output duration.
+
+3.7 Video Speed Synchronization
+
+Preserve and improve the existing Dynamic Video Speed synchronization system.
+
+The Movie Recap module may adjust video scene speed to match AI narration.
+
+However:
+
+- Avoid extreme speed changes.
+- Avoid unnatural motion.
+- Avoid frozen frames.
+- Avoid unnecessary frame duplication.
+- Avoid cutting important actions.
+- Preserve scene chronology.
+- Use smooth transitions between speed-adjusted segments.
+
+Use the smallest practical speed adjustment necessary.
+
+If a narration segment is too long, first consider improving the narration length and scene allocation.
+
+Do not solve every timing problem by aggressively speeding up the original video.
+
+3.8 Recap Quality Validation
+
+Before final rendering, validate:
+
+- Story completeness.
+- Character consistency.
+- Scene relevance.
+- Chronological order.
+- Dialogue accuracy.
+- Ending completeness.
+- Narration duration.
+- Video segment coverage.
+- Duplicate narration.
+- Unsupported claims.
+
+If a validation fails, repair the affected section rather than regenerating the entire project unnecessarily.
+
+Preserve valid previously generated segments.
+
+---
+
+PART 4 — MODULE 2: AI DUBBING
+
+Objective
+
+Create natural Burmese dubbing that accurately matches the original video's dialogue timing and preserves the original video duration.
+
+This module requires particular attention to audio synchronization.
+
+4.1 Strict Single-Voice Architecture
+
+THIS IS A MANDATORY REQUIREMENT.
+
+The entire AI DUBBING output must use ONE selected Myanmar voice.
+
+The user selects one voice at project level.
+
+That same voice must be used for:
+
+- Every character.
+- Every dialogue.
+- Every narration segment.
+- Every generated audio segment.
+- Every regenerated segment.
+
+DO NOT implement character-based voice switching.
+
+DO NOT automatically assign male voices to male characters.
+
+DO NOT automatically assign female voices to female characters.
+
+DO NOT switch voices based on speaker identification.
+
+DO NOT randomly change voices between segments.
+
+DO NOT introduce multiple simultaneous dubbing voices.
+
+The selected project voice must remain consistent throughout the entire video.
+
+If the user changes the selected voice manually, apply the new voice consistently to the entire regenerated output.
+
+Preserve voice preview and existing voice selection functionality where compatible with this rule.
+
+4.2 Accurate Dialogue Extraction
+
+Improve the existing Groq Whisper transcription pipeline.
+
+Requirements:
+
+- Extract original dialogue accurately.
+- Preserve chronological order.
+- Generate accurate segment timestamps.
+- Use word-level timestamps when available.
+- Detect pauses and silence.
+- Avoid overlapping dialogue segments.
+- Avoid duplicate transcript segments.
+- Detect transcription failures.
+- Preserve original transcript data.
+
+Use Gemini fallback when Groq is unavailable or rate-limited, subject to provider capabilities and supported input sizes.
+
+Never silently replace a failed transcription with fake dialogue.
+
+4.3 Natural Burmese Dialogue Adaptation
+
+Rewrite the original dialogue into natural spoken Burmese.
+
+Preserve:
+
+- Original meaning.
+- Emotional intent.
+- Anger.
+- Sadness.
+- Fear.
+- Excitement.
+- Humor.
+- Sarcasm.
+- Urgency.
+- Character relationships.
+
+The output should sound like natural everyday Myanmar speech.
+
+Avoid overly formal literary Burmese when the scene requires casual dialogue.
+
+Do not add unnecessary narration.
+
+Do not remove important dialogue.
+
+Do not change the story meaning to make the sentence shorter.
+
+When necessary, produce a concise but faithful Burmese adaptation that fits the available speaking time.
+
+4.4 Speech Duration Estimation
+
+Improve duration estimation for Burmese TTS.
+
+Do not use English word counts as the primary measurement of Burmese speech duration.
+
+Use:
+
+- Burmese syllable estimation.
+- Actual generated audio duration.
+- Speaking speed.
+- Pause duration.
+- Original segment boundaries.
+- Adjacent silence availability.
+
+Estimate the expected duration before generating TTS.
+
+After generating TTS, measure the actual audio duration using FFprobe or equivalent FFmpeg metadata.
+
+Use actual audio duration for synchronization.
+
+4.5 Advanced Audio Synchronization
+
+This is one of the highest-priority improvements.
+
+The system must solve the existing problem where:
+
+- Video finishes speaking before the AI voice.
+- AI voice continues after the character stops speaking.
+- AI voice is too slow.
+- AI voice is too fast.
+- Dialogue overlaps with the next scene.
+- Silence is incorrectly removed.
+- Generated audio exceeds the original video duration.
+
+Implement a reliable segment-aware synchronization algorithm.
+
+For each speaking segment:
+
+1. Read the original start timestamp.
+2. Read the original end timestamp.
+3. Calculate the available speaking duration.
+4. Generate Burmese TTS.
+5. Measure the actual TTS duration.
+6. Calculate the required synchronization adjustment.
+7. Check whether adjacent silence can provide additional timing space.
+8. Apply a small natural audio speed adjustment only when necessary.
+9. Preserve the original video timing.
+10. Verify that the final segment stays inside its assigned time window.
+
+Use FFmpeg audio processing such as atempo or another appropriate time-stretching method.
+
+Avoid excessive audio compression.
+
+If a segment cannot fit naturally, flag it for text adjustment or manual review instead of generating obviously unnatural speech.
+
+4.6 Preserve Original Video Duration
+
+For AI Dubbing:
+
+THE ORIGINAL VIDEO MUST REMAIN AT 1.0x SPEED.
+
+Do not accelerate or slow down the original video to accommodate dubbing.
+
+Preserve:
+
+- Original frame sequence.
+- Original frame timing.
+- Original video duration.
+- Original aspect ratio.
+- Original resolution unless the user selects another export resolution.
+- Original visual motion.
+
+The output duration should match the original duration within a small technical tolerance.
+
+The dubbing synchronization algorithm must adapt the audio to the original timeline, not the other way around.
+
+4.7 Background Audio Preservation
+
+Preserve original background audio and sound effects wherever possible.
+
+Separate:
+
+- Dialogue audio.
+- Background music.
+- Sound effects.
+
+If reliable dialogue separation is available, use it.
+
+If not, do not pretend that perfect dialogue isolation has occurred.
+
+Provide a clear fallback behavior.
+
+Mix the final audio carefully.
+
+Requirements:
+
+- Prevent clipping.
+- Prevent sudden volume spikes.
+- Maintain natural background audio.
+- Reduce original dialogue only when appropriate.
+- Avoid unnecessarily removing sound effects.
+- Avoid silence in sections where original background audio exists.
+
+4.8 TTS Reliability
+
+Preserve both existing engines:
+
+- Microsoft Edge Burmese Neural TTS.
+- Gemini TTS.
+
+Preserve provider fallback and retry mechanisms.
+
+Requirements:
+
+- Validate generated audio.
+- Reject empty or silent audio.
+- Validate WAV headers and sample rates.
+- Handle TTS quota errors.
+- Handle transient network errors.
+- Avoid unnecessary repeated API calls.
+- Cache successful generated segments where safe.
+- Regenerate only failed segments.
+
+Do not silently claim success when TTS generation fails.
+
+---
+
+PART 5 — MODULE 3: SUBTITLES
+
+Objective
+
+Improve the existing Myanmar Subtitle module while preserving the existing subtitle generator, caption styling, preview, and rendering functionality.
+
+5.1 Accurate Transcription
+
+Use the existing Groq Whisper integration.
+
+Requirements:
+
+- Accurate original speech transcription.
+- Accurate timestamps.
+- Correct chronological order.
+- No unnecessary overlap.
+- Silence-aware segmentation.
+- Proper handling of long videos.
+- Gemini fallback where supported.
+
+5.2 Natural Myanmar Translation
+
+Translate original dialogue into natural Burmese.
+
+Requirements:
+
+- Preserve original meaning.
+- Avoid machine-translated language.
+- Maintain sentence context.
+- Use concise readable Burmese.
+- Preserve names and important terminology.
+- Avoid adding information not present in the original dialogue.
+
+Do not rewrite subtitles as Movie Recap narration.
+
+Subtitle translation and Movie Recap writing must remain separate workflows.
+
+5.3 Subtitle Export Formats
+
+Support all four required output types:
+
+1. SRT
+2. ASS
+3. VTT
+4. MP4 with burned-in subtitles
+
+Important:
+
+Inspect the existing SRT generator and ASS rendering implementation first.
+
+Do not create duplicate implementations unnecessarily.
+
+Add missing export capabilities while preserving existing ones.
+
+SRT requirements:
+
+- Valid numbering.
+- Correct timestamp formatting.
+- UTF-8 encoding.
+- Proper multiline support.
+- Correct Burmese Unicode.
+
+ASS requirements:
+
+- Preserve existing styling.
+- Support font selection.
+- Support font size.
+- Support text color.
+- Support outline.
+- Support background.
+- Support subtitle positioning.
+- Preserve correct timestamps.
+
+VTT requirements:
+
+- Include WEBVTT header.
+- Use valid timestamp syntax.
+- Preserve cue ordering.
+- Correctly encode Burmese Unicode.
+- Handle multiline cues.
+
+MP4 requirements:
+
+- Burn subtitles into video only when requested.
+- Preserve source audio.
+- Preserve original duration.
+- Preserve original aspect ratio.
+- Avoid unnecessary re-encoding where possible.
+- Verify the final rendered output.
+
+5.4 Subtitle Readability
+
+Improve the existing subtitle splitting and readability logic.
+
+Requirements:
+
+- Maximum two lines by default.
+- Avoid excessively long sentences.
+- Avoid splitting words incorrectly.
+- Maintain natural Burmese sentence boundaries.
+- Maintain comfortable reading speed.
+- Avoid covering important faces.
+- Avoid placing captions outside the video.
+- Respect user-selected font size and positioning.
+
+Preserve existing caption decoration controls.
+
+5.5 Manual Subtitle Editing
+
+Users must be able to:
+
+- Edit individual subtitle text.
+- Adjust start timestamps.
+- Adjust end timestamps.
+- Add subtitles.
+- Delete subtitles.
+- Preview changes.
+- Regenerate selected subtitles.
+- Export the updated result.
+
+Do not regenerate the entire subtitle file when only one subtitle changes.
+
+---
+
+PART 6 — SHARED VIDEO PROCESSING ARCHITECTURE
+
+All three modules must use a consistent and reliable video processing foundation.
+
+6.1 Video Metadata
+
+Read actual video metadata using FFprobe:
+
+- Duration.
+- Width.
+- Height.
+- Frame rate.
+- Codec.
+- Audio stream information.
+- Video stream information.
+- Sample rate.
+- Channel count.
+
+Do not assume every uploaded video is 30 FPS.
+
+Do not assume every video is 16:9.
+
+Preserve the original metadata unless the user explicitly requests conversion.
+
+6.2 Timeline Management
+
+Use consistent timeline structures.
+
+Every segment must have:
+
+- Unique ID.
+- Start time.
+- End time.
+- Duration.
+- Segment type.
+- Processing status.
+
+Segment types may include:
+
+- Speaking.
+- Silence.
+- Narration.
+- Dialogue.
+- Scene.
+- Subtitle.
+
+Prevent negative durations, invalid timestamps, and accidental overlapping segments.
+
+Preserve the existing timeline data structures wherever possible.
+
+6.3 FFmpeg Reliability
+
+Improve FFmpeg processing without removing existing capabilities.
+
+Requirements:
+
+- Validate input files.
+- Validate output paths.
+- Handle unsupported codecs.
+- Handle missing audio streams.
+- Handle FFmpeg failures.
+- Capture meaningful error messages.
+- Avoid temporary file conflicts.
+- Clean up temporary files safely.
+- Avoid leaving corrupted output files.
+- Verify output duration and stream integrity after rendering.
+
+Do not report rendering success until the output file has been verified.
+
+6.4 Video Preview Reliability
+
+Fix cases where a processed video becomes black or disappears from the preview.
+
+Requirements:
+
+- Preserve valid video URLs.
+- Validate file existence.
+- Handle expired sessions.
+- Handle browser playback errors.
+- Refresh preview references when necessary.
+- Prevent premature cleanup of files still required by the preview.
+- Maintain preview state after processing completes.
+
+Never delete source media before all dependent operations have completed.
+
+---
+
+PART 7 — BACKEND SECURITY AND RELIABILITY
+
+Inspect and improve the existing Express backend.
+
+Prioritize:
+
+1. API security.
+2. Session access control.
+3. File upload validation.
+4. Processing resource management.
+5. Error handling.
+6. Payment verification.
+7. Temporary storage cleanup.
+
+7.1 API Security
+
+The existing unrestricted CORS configuration must be reviewed.
+
+Implement appropriate configurable CORS policies.
+
+Add appropriate API authentication or session ownership validation for deployed environments.
+
+Add rate limiting to expensive AI processing endpoints.
+
+Do not expose API keys in frontend code or responses.
+
+Validate all request parameters.
+
+7.2 Session Security
+
+Validate session ownership.
+
+Prevent one session from accessing another session's files.
+
+Validate filenames and file paths.
+
+Do not trust user-provided session identifiers as proof of ownership.
+
+Preserve existing temporary session behavior.
+
+7.3 Upload Security
+
+Validate:
+
+- File extension.
+- Actual file type.
+- File size.
+- Supported media formats.
+- Upload completion.
+- Chunk ordering.
+- Duplicate chunks.
+
+Preserve existing chunked upload functionality.
+
+Avoid loading unnecessarily large video files into memory.
+
+7.4 Payment and Credits
+
+IMPORTANT:
+
+Inspect the existing credit purchase system.
+
+A user-provided transaction reference number alone must never be treated as proof of successful payment.
+
+Do not automatically grant credits without payment verification.
+
+Implement a secure payment verification or administrator approval workflow.
+
+If automatic provider verification is unavailable, mark the transaction as pending rather than pretending payment has been verified.
+
+Preserve existing credit package UI and pricing configuration.
+
+Do not invent payment provider API credentials or integrations.
+
+7.5 API Error Handling
+
+Return meaningful structured errors.
+
+Handle:
+
+- Gemini quota exhaustion.
+- Groq quota exhaustion.
+- Invalid API keys.
+- Network errors.
+- FFmpeg errors.
+- Missing files.
+- Invalid video formats.
+- TTS failures.
+- Rendering failures.
+
+Provide clear Myanmar error messages in the UI.
+
+Never hide a real failure behind a successful response.
+
+---
+
+PART 8 — AI PROVIDER MANAGEMENT
+
+Preserve the existing provider architecture.
+
+Gemini:
+
+- Myanmar recap script generation.
+- Dialogue adaptation.
+- Scene understanding where configured.
+- Thumbnail analysis.
+- Gemini TTS where configured.
+
+Groq:
+
+- Whisper transcription.
+- Existing supported scene analysis and vision capabilities.
+
+Microsoft Edge:
+
+- Burmese Neural TTS.
+
+Implement provider fallback carefully.
+
+Rules:
+
+1. Use only models actually available to the configured API account.
+2. Do not invent model IDs.
+3. Do not assume all models support audio input or image input.
+4. Do not retry permanent errors indefinitely.
+5. Respect rate limits.
+6. Respect Retry-After information.
+7. Keep API keys server-side.
+8. Make provider selection configurable where appropriate.
+
+Preserve the existing .env.example structure and add new variables only when necessary.
+
+Do not overwrite existing API keys.
+
+Do not print secrets in logs.
+
+---
+
+PART 9 — PROCESSING STATUS AND USER EXPERIENCE
+
+Preserve the current premium interface.
+
+Do not redesign the application.
+
+Improve the existing UI only where necessary to support the repaired functionality.
+
+Each module should show accurate processing states.
+
+Examples:
+
+- Uploading.
+- Extracting Audio.
+- Transcribing.
+- Analyzing Scenes.
+- Identifying Characters.
+- Generating Myanmar Script.
+- Generating AI Voice.
+- Synchronizing Audio.
+- Preparing Subtitles.
+- Rendering Video.
+- Verifying Output.
+- Completed.
+- Failed.
+
+Requirements:
+
+- Show real processing progress where measurable.
+- Do not display fake progress.
+- Preserve completed steps after recoverable failures.
+- Allow retrying failed steps.
+- Prevent duplicate processing requests.
+- Preserve user edits.
+- Avoid losing project data when changing tabs.
+- Keep error messages understandable.
+
+---
+
+PART 10 — AUTOMATED TESTING
+
+Inspect all existing test files before changing implementations.
+
+Preserve and update existing tests.
+
+Add tests for:
+
+Movie Recap
+
+- Full story stage coverage.
+- Character name consistency.
+- Character registry validation.
+- Scene-to-narration mapping.
+- Full ending validation.
+- Burmese narration duration estimation.
+- Recap timeline continuity.
+- Dynamic video speed boundaries.
+
+AI Dubbing
+
+- Single project voice enforcement.
+- No automatic character-based voice switching.
+- Correct transcript timestamps.
+- Actual TTS duration measurement.
+- Audio synchronization.
+- Original video remains 1.0x.
+- Original video duration preservation.
+- Background audio handling.
+- Silence preservation.
+- TTS failure recovery.
+
+Subtitles
+
+- SRT generation.
+- ASS generation.
+- VTT generation.
+- UTF-8 Burmese Unicode.
+- Timestamp accuracy.
+- Subtitle splitting.
+- Maximum two-line readability.
+- MP4 subtitle rendering.
+- Original audio preservation.
+
+Backend
+
+- Session ownership.
+- Upload validation.
+- File access security.
+- CORS policy.
+- Rate limiting.
+- Payment pending/verification states.
+- Error handling.
+- Cleanup safety.
+
+Also test existing thumbnail and Telegram functionality to ensure they remain operational.
+
+Do not remove tests simply because an implementation currently fails them.
+
+Update tests only when the intended behavior is deliberately and correctly changed.
+
+---
+
+PART 11 — BUILD AND DEPLOYMENT VALIDATION
+
+After implementation:
+
+1. Inspect package.json.
+2. Inspect TypeScript configuration.
+3. Verify all imports.
+4. Verify all API routes.
+5. Verify environment variables.
+6. Check dependency compatibility.
+7. Run the existing lint/type-check command.
+8. Run the production build.
+9. Run the existing automated tests using the appropriate test runner.
+10. Add or repair a test script if necessary.
+11. Fix all introduced TypeScript errors.
+12. Fix all introduced build errors.
+13. Verify the backend starts correctly.
+14. Verify frontend and backend communication.
+15. Verify all three module workflows.
+
+Do not claim that tests passed unless they were actually executed successfully.
+
+Do not remove existing dependencies without proving they are unused.
+
+Do not upgrade major dependencies unnecessarily.
+
+---
+
+PART 12 — ACCEPTANCE CRITERIA
+
+The project is not complete until the following conditions are satisfied.
+
+MOVIE RECAP
+
+- Original story is understood chronologically.
+- Character names are consistent.
+- No unsupported story events are invented.
+- All important narrative stages are covered.
+- The actual ending is included.
+- Burmese narration is natural.
+- Scene mapping is accurate.
+- Video speed adjustments are controlled.
+- Final narration and video synchronization are verified.
+
+AI DUBBING
+
+- Exactly one selected voice is used throughout the project.
+- No character-based voice switching occurs.
+- Burmese dialogue is natural.
+- Actual TTS durations are measured.
+- Audio fits the original timeline.
+- Original video remains at 1.0x.
+- Original video duration is preserved.
+- Background audio is handled correctly.
+- No false success is reported when TTS fails.
+
+SUBTITLES
+
+- Transcription is accurate.
+- Burmese translation is natural.
+- SRT export works.
+- ASS export works.
+- VTT export works.
+- MP4 subtitle rendering works.
+- Myanmar Unicode renders correctly.
+- Subtitle timestamps are accurate.
+- Manual editing remains functional.
+
+SHARED APPLICATION
+
+- All existing features remain available.
+- No module is accidentally removed.
+- Gemini integration works.
+- Groq integration works.
+- Edge TTS remains available.
+- Gemini TTS remains available.
+- FFmpeg processing works.
+- Video preview remains functional.
+- Upload and download workflows work.
+- Session cleanup does not delete active files.
+- Production build succeeds.
+- No fake processing results are returned.
+
+---
+
+PART 13 — IMPLEMENTATION STRATEGY
+
+Work in the following order.
+
+PHASE 1 — PROJECT AUDIT
+Inspect the entire repository and create a detailed list of existing features, problems, dependencies, and conflicting implementations.
+
+PHASE 2 — SAFE REFACTORING
+Prepare a modification plan that preserves existing functionality and existing API contracts.
+
+PHASE 3 — SHARED PROCESSING FOUNDATION
+Improve video metadata, timeline management, FFmpeg validation, file lifecycle, and error handling.
+
+PHASE 4 — MOVIE RECAP
+Improve story understanding, character registry, scene mapping, Burmese narration, and recap synchronization.
+
+PHASE 5 — AI DUBBING
+Implement strict single-voice consistency, natural Burmese dialogue, TTS duration measurement, and accurate audio synchronization while preserving the original video at 1.0x.
+
+PHASE 6 — SUBTITLES
+Complete SRT, ASS, VTT, and MP4 export workflows while preserving existing subtitle editing and styling.
+
+PHASE 7 — SECURITY
+Improve API security, session ownership, upload validation, rate limiting, and payment verification.
+
+PHASE 8 — TESTING
+Run automated tests, type checking, production builds, and workflow validation.
+
+PHASE 9 — FINAL REPORT
+Provide a clear report describing completed modifications, files changed, tests executed, remaining limitations, and deployment requirements.
+
+---
+
+FINAL EXECUTION INSTRUCTIONS
+
+Do not stop after providing recommendations or an audit report.
+
+I want actual implementation in the existing project.
+
+Inspect the source code first, then implement the improvements directly.
+
+If the project is too large for one operation, work in small, safe stages and preserve all previous completed changes.
+
+Do not regenerate entire files unnecessarily.
+
+Do not replace large working modules with simplified versions.
+
+Do not remove features to make implementation easier.
+
+If a requested feature requires an external service, explain the dependency and provide a safe fallback instead of creating a fake implementation.
+
+If a requirement conflicts with existing code, prioritize the explicit requirements in this specification while preserving all unrelated functionality.
+
+At the end, provide:
+
+1. A summary of what was fixed.
+2. A summary of what was improved.
+3. A list of files modified.
+4. A list of new files created.
+5. Test results.
+6. Build results.
+7. Remaining issues.
+8. Required environment variables.
+9. Instructions for running the updated application.
+
+THE MOST IMPORTANT RULE:
+
+Preserve the identity and existing functionality of ALPHA RECAP STUDIO.
+
+Upgrade all three modules into a reliable, professional Myanmar AI video production studio without breaking the existing application.
